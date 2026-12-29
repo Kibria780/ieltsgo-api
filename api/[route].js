@@ -1,5 +1,8 @@
 // Public API router — one serverless function for all endpoints.
 import authHandler from '../lib/handlers/auth.js';
+import contentHandler from '../lib/handlers/content.js';
+import progressHandler from '../lib/handlers/progress.js';
+import aiHandler from '../lib/handlers/ai.js';
 import { applyCors } from '../lib/http.js';
 
 async function healthHandler(req, res) {
@@ -9,11 +12,12 @@ async function healthHandler(req, res) {
     ok: true,
     service: 'ieltsgo-api',
     googleConfigured: Boolean(process.env.GOOGLE_CLIENT_ID),
+    aiConfigured: Boolean(process.env.GROQ_API_KEY),
     time: new Date().toISOString(),
   });
 }
 
-const ROUTES = { auth: authHandler, health: healthHandler };
+const ROUTES = { auth: authHandler, health: healthHandler, content: contentHandler, progress: progressHandler, ai: aiHandler };
 
 function routeFromReq(req) {
   if (typeof req.url === 'string') {
