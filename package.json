@@ -1,0 +1,1 @@
+{"dependencies":{"@vercel/kv":"^3.0.0"},"description":"IELTS Go new platform backend API (separate from legacy ieltsgo-proxy)","name":"ieltsgo-api","private":true,"scripts":{"test":"node --test tests/*.test.js"},"type":"module","version":"1.0.0"}
